@@ -1,147 +1,23 @@
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>דף הבית - מאגר הנשיא</title>
-
-    <!-- הפונט השבטי -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Secular+One&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: black;
-            color: red;
-            text-align: center;
-            font-family: 'Secular One', sans-serif;
-            padding: 30px 10px;
-        }
-
-        .tile { display: block; max-width: 600px; margin: 18px auto; border: 2px solid red; border-radius: 12px; overflow: hidden; background: #000; }
-        .tile img { display: block; width: 100%; height: auto; }
-        .tile:active { opacity: .85; }
-
-        .tile-text {
-            display: flex; align-items: center; justify-content: center;
-            min-height: 180px; font-size: 44px; color: red; letter-spacing: 1px;
-        }
-
-        .jingle-card {
-            border: 2px solid red;
-            border-radius: 12px;
-            padding: 20px;
-            max-width: 600px;
-            margin: 20px auto;
-            background-color: #111;
-        }
-
-        iframe {
-            border-radius: 8px;
-            border: 2px solid red;
-            max-width: 100%;
-        }
-
-        .back-btn {
-            display: inline-block;
-            margin-top: 30px;
-            color: red;
-            text-decoration: none;
-            font-size: 18px;
-            border: 2px solid red;
-            padding: 10px 20px;
-            border-radius: 8px;
-        }
-
-        .back-btn:hover {
-            color: black;
-            background-color: red;
-        }
-
-        .dot {
-            display: inline-block;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            vertical-align: -3px;
-            margin: 0 4px;
-        }
-
-        .dot-red { background-color: red; }
-        .dot-black { background-color: black; border: 2px solid red; box-sizing: border-box; }
-
-
-        /* אנימציית פתיחה: הכותרת והקטגוריות מופיעות בהדרגה */
-        @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-        h1, body > p, .tile, .jingle-card { animation: rise .55s ease-out both; }
-        body > p { animation-delay: .18s; }
-        .tile:nth-of-type(1)  { animation-delay: .30s; }
-        .tile:nth-of-type(2)  { animation-delay: .42s; }
-        .tile:nth-of-type(3)  { animation-delay: .54s; }
-        .tile:nth-of-type(4)  { animation-delay: .66s; }
-        .tile:nth-of-type(5)  { animation-delay: .78s; }
-        .tile:nth-of-type(6)  { animation-delay: .90s; }
-        .tile:nth-of-type(7)  { animation-delay: 1.02s; }
-        .tile:nth-of-type(8)  { animation-delay: 1.14s; }
-        .tile:nth-of-type(9)  { animation-delay: 1.26s; }
-        .tile:nth-of-type(10) { animation-delay: 1.38s; }
-        .tile:nth-of-type(11) { animation-delay: 1.50s; }
-        @media (prefers-reduced-motion: reduce) {
-            h1, body > p, .tile, .jingle-card { animation: none; }
-        }
-
-        body {
-            background: #000 url('bg-home.jpg?v=2') center/cover no-repeat fixed;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.3);
-            z-index: -1;
-        }
-
-        @media (max-width: 600px) {
-            body::before { display: none; }
-            body {
-                padding-top: 58vw;
-                background:
-                    linear-gradient(to bottom, rgba(0,0,0,0) 62%, #000 98%),
-                    url('bg-home.jpg?v=2') top center / 100% auto no-repeat,
-                    #000;
-            }
-        }
-    </style>
-</head>
-<body>
-
-<h1>מאגר הנשיא <span class="dot dot-red"></span><span class="dot dot-black"></span></h1>
-<p>שבט הנשיא</p>
-
-<a class="tile" href="media.html"><img src="bg-media.jpg?v=3" alt="מדיה וצ׳ופרים"></a>
-
-<a class="tile" href="glupot.html"><img src="bg-glupot.jpg?v=3" alt="גלופות וסמלים"></a>
-
-<a class="tile" href="catalog.html"><img src="bg-catalog.jpg?v=3" alt="קטלוג השבט"></a>
-
-<a class="tile" href="fanatia.html"><img src="bg-fanatia.jpg?v=3" alt="פנאטיות"></a>
-
-<a class="tile" href="hadracha.html"><img src="bg-hadracha.jpg?v=3" alt="הדרכה"></a>
-
-<a class="tile" href="machanot.html"><img src="bg-machanot.jpg?v=3" alt="מחנאות"></a>
-
-<a class="tile" href="jingles.html"><img src="bg-jingles.jpg?v=3" alt="ג׳ינגלים"></a>
-
-<a class="tile" href="write.html"><img src="bg-writing.jpg?v=3" alt="כתיבת פעולות"></a>
-
-<a class="tile" href="falanga.html?v=20261113-fixed1"><img src="bg-falanga.jpg?v=3" alt="מציאת הפלנגה שלך"></a>
-
-
-<a class="tile" href="market.html"><img src="1-image-173b7ece.jpg?v=1" alt="Marketplace"></a>
-
-<a class="tile" href="bareket.html"><img src="bg-bareket.jpg" alt="ברקת הנשיא"></a>
-
-</body>
-</html>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מאגר הנשיא</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&family=Secular+One&display=swap" rel="stylesheet"><link rel="stylesheet" href="nac-design.css?v=1"><script src="nac-stories.js?v=1" defer></script></head>
+<body class="nac-page"><a class="skip" href="#main">לתוכן</a><div class="wrap"><header class="nav"><div class="brand">הנשיא</div><a class="navback" href="jingles.html">♫ הג׳ינגלים</a></header>
+<svg aria-hidden="true" class="svg-defs" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="stone" x2="1" y2="1"><stop stop-color="#dcd0b6"/><stop offset=".56" stop-color="#bcaa90"/><stop offset="1" stop-color="#aa967c"/></linearGradient>
+<linearGradient id="rose" x2="1" y2="1"><stop stop-color="#aa1329"/><stop offset=".52" stop-color="#9e1128"/><stop offset="1" stop-color="#7d1021"/></linearGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<pattern id="stipple" width="190" height="190" patternUnits="userSpaceOnUse"><rect width="190" height="190" filter="url(#grain)"/></pattern>
+<symbol id="plate-base" viewBox="0 0 260 260"><rect x="1" y="1" width="258" height="258" rx="9" class="plate-background"/><rect x="2" y="2" width="256" height="256" rx="7" fill="url(#stipple)" opacity=".32" style="mix-blend-mode:multiply"/><rect x="6" y="6" width="248" height="248" rx="5" fill="none" class="plate-rim"/></symbol>
+<path id="star-line" d="M130 25 159 94 233 101 177 148 193 221 130 183 67 221 83 148 27 101 101 94Z"/></defs></svg><main id="main"><section class="hero" aria-labelledby="page-title"><div><p class="label">צופי תל אביב־יפו</p><h1 class="headline" id="page-title">מאגר <span class="brush">הנשיא</span></h1><p>הסיפורים, הסמלים והזיכרונות של שבט הנשיא.</p><div class="home-links"><a class="pill primary" href="#archive">לקטגוריות ↓</a><a class="pill" href="shchavot.html">✦ לשכבות</a><a class="pill" href="quiz.html">לחידון</a></div></div><div class="heroart"><img src="bg-home.jpg?v=2" width="1200" height="675" alt="איור הכניסה לשבט הנשיא" fetchpriority="high"></div></section>
+<hr class="paint-rule" aria-hidden="true"><section class="feature-grid" aria-label="חדש במאגר"><a class="feature" href="story.html"><span class="label">01 / הכתבה היומית</span><h2 class="headline" data-story-title>הכתבה היומית</h2><p data-story-deck>סיפור אחר על השבט בכל תאריך שמתפרסם.</p><strong>לקריאה ←</strong></a><a class="feature layer-tease" href="shchavot.html"><div><span class="label">02 / גלריית סמלים</span><h2 class="headline">שכבות</h2><p>כוכב עם השם והשנה של השכבה.</p><strong>לכוכבים ←</strong></div><svg class="plaque thumb" aria-hidden="true" viewBox="0 0 260 260"><use href="#plate-base" width="260" height="260"/><use href="#star-line" y="1.7" class="engrave-light"/><use href="#star-line" class="engrave"/><text x="130" y="137" text-anchor="middle" font-size="33" class="name">עוז</text><text x="130" y="246" text-anchor="middle" class="year">2025</text></svg></a></section>
+<section id="archive" aria-labelledby="archive-title"><div class="section-heading"><h2 class="headline" id="archive-title">כל הקטגוריות</h2><span>מאגר השבט</span></div><div class="section-grid">
+<a class="tile" href="media.html"><img src="bg-media.jpg?v=3" width="1290" height="497" loading="lazy" alt="מדיה וצ׳ופרים"></a>
+<a class="tile" href="glupot.html"><img src="bg-glupot.jpg?v=3" width="1290" height="511" loading="lazy" alt="גלופות וסמלים"></a>
+<a class="tile" href="catalog.html"><img src="bg-catalog.jpg?v=3" width="1290" height="531" loading="lazy" alt="קטלוג השבט"></a>
+<a class="tile" href="fanatia.html"><img src="bg-fanatia.jpg?v=3" width="1290" height="494" loading="lazy" alt="פנאטיות"></a>
+<a class="tile" href="hadracha.html"><img src="bg-hadracha.jpg?v=3" width="1290" height="503" loading="lazy" alt="הדרכה"></a>
+<a class="tile" href="machanot.html"><img src="bg-machanot.jpg?v=3" width="1290" height="503" loading="lazy" alt="מחנאות"></a>
+<a class="tile" href="jingles.html"><img src="bg-jingles.jpg?v=3" width="1244" height="470" loading="lazy" alt="ג׳ינגלים"></a>
+<a class="tile" href="write.html"><img src="bg-writing.jpg?v=3" width="1290" height="522" loading="lazy" alt="כתיבת פעולות"></a>
+<a class="tile" href="falanga.html?v=20261113-fixed1"><img src="bg-falanga.jpg?v=3" width="1290" height="504" loading="lazy" alt="מציאת הפלנגה שלך"></a>
+<a class="tile" href="market.html"><img src="1-image-173b7ece.jpg?v=1" width="1165" height="455" loading="lazy" alt="Marketplace"></a>
+<a class="tile" href="bareket.html"><img src="bg-bareket.jpg" width="1290" height="510" loading="lazy" alt="ברקת הנשיא"></a>
+</div></section></main><footer class="end">מאגר הנשיא · צופי תל אביב־יפו</footer></div></body></html>
