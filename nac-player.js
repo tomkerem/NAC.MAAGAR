@@ -62,6 +62,7 @@
       frame.contentWindow.addEventListener('hashchange',syncAddress);
     }catch{}
   }
+  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;if(e.data?.type==='nac-media-play'){playingOther=true;audio.pause();}else if(e.data?.type==='nac-resume-bg'){playingOther=false;if(firstPlayed)attempt();}});
   frame.addEventListener('load',wireDocument);
   const initial=safePath(new URL(location.href).searchParams.get('page')||'home.html?v=20261212');
   if(initial&&!initial.pathname.endsWith('/index.html')&&frame.src!==initial.href)frame.src=initial.href;
