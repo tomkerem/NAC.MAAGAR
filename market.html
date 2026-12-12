@@ -106,21 +106,10 @@
         @media (prefers-reduced-motion: reduce) { h1, .sub, .card { animation: none; } }
         @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
     </style>
-</head>
-<body>
-
-<h1>Marketplace <span class="dot dot-red"></span><span class="dot dot-black"></span></h1>
-<p class="sub">קונים ומוכרים בתוך השבט</p>
-
-<button class="btn" id="openForm">פרסם מודעה +</button>
-<button class="btn ghost" id="refresh">רענן</button>
-
-<div class="tabs">
-    <button class="tab active" id="tabSell">מוכרים</button>
-    <button class="tab" id="tabWant">מחפשים לקנות</button>
-</div>
-
-<div class="box" id="formBox" style="display:none">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="nac-market.css?v=1"></head>
+<body class="nac-category market"><header class="nav"><a class="brand" href="home.html">מאגר הנשיא</a><a class="navback" href="home.html">חזרה למאגר ←</a></header>
+<section class="market-head" aria-labelledby="market-title"><div><p class="label">לוח היד השנייה של השבט</p><h1 id="market-title" class="headline" dir="ltr" style="text-align:right">Marketplace</h1><p class="sub">מוצאים ציוד, מוכרים מה שלא צריך ומפרסמים מה שחסר.</p><button class="btn" id="openForm" aria-controls="formBox" aria-expanded="false">＋ פרסום מודעה</button></div><img src="1-image-173b7ece.jpg?v=1" width="1165" height="455" alt=""></section>
+<div class="browse"><div class="tabs" aria-label="סוג מודעות"><button class="tab active" id="tabSell" aria-pressed="true">למכירה</button><button class="tab" id="tabWant" aria-pressed="false">מחפשים לקנות</button></div><div><label for="market-query">חיפוש מודעות</label><input type="search" id="market-query" placeholder="חולצה, פאץ׳, מידה…"></div><div><label for="market-sort">מיון לפי</label><select id="market-sort"><option value="recent">החדשות קודם</option><option value="low">מחיר עולה</option><option value="high">מחיר יורד</option></select></div><button class="btn ghost" id="refresh">רענון</button></div><div class="box" id="formBox" style="display:none">
     <h2 id="formTitle">מודעת מכירה חדשה</h2>
     <div id="sellOnly">
     <label>תמונה של המוצר *</label>
@@ -129,15 +118,15 @@
     <div class="small" id="imgName" style="margin:2px 0 6px"></div>
     <img id="preview" alt="">
     </div>
-    <label id="lTitle">שם המוצר *</label>
+    <label for="fTitle" id="lTitle">שם המוצר *</label>
     <input type="text" id="fTitle" maxlength="60" placeholder='למשל: חולצת שבט מידה M'>
     <div id="sellOnly2">
-    <label>מחיר *</label>
+    <label for="fPrice">מחיר *</label>
     <input type="text" id="fPrice" maxlength="30" placeholder='למשל: 40 ש"ח'>
     </div>
-    <label id="lPhone">טלפון ליצירת קשר *</label>
+    <label for="fPhone" id="lPhone">טלפון ליצירת קשר *</label>
     <input type="tel" id="fPhone" placeholder="0501234567" style="direction:ltr;text-align:left">
-    <label>תיאור (לא חובה)</label>
+    <label for="fDesc">תיאור (לא חובה)</label>
     <textarea id="fDesc" maxlength="300" placeholder="מצב, גודל, איפה לאסוף..."></textarea>
     <label class="agree">
         <input type="checkbox" id="fAgree">
@@ -145,15 +134,15 @@
     </label>
     <input type="text" id="fHp" style="display:none" tabindex="-1" autocomplete="off">
     <div style="text-align:center"><button class="btn" id="publish">פרסם!</button></div>
-    <div class="status" id="fStatus"></div>
+    <div class="status" id="fStatus" role="status"></div>
     <div class="code-show" id="codeShow" style="display:none">
         המודעה נשלחה לאישור!<br>
         <span class="small">היא תופיע באתר אחרי אישור מנהל האתר. רק מנהל האתר יכול למחוק מודעות.</span>
     </div>
 </div>
 
-<div class="status" id="lStatus">טוען מודעות...</div>
-<div class="grid" id="grid"></div>
+<div class="lstatus" id="lStatus" role="status">טוען מודעות...</div>
+<div class="grid" id="grid" aria-label="מודעות מאושרות"></div>
 
 <p class="small"><a href="#" id="adminLink" style="color:red;opacity:.6">ניהול</a></p>
 
@@ -183,7 +172,7 @@ function setTab(t){
     currentTab = t;
     $("tabSell").className = "tab" + (t === "sell" ? " active" : "");
     $("tabWant").className = "tab" + (t === "want" ? " active" : "");
-    var sell = t === "sell";
+    var sell = t === "sell"; $("tabSell").setAttribute("aria-pressed",sell); $("tabWant").setAttribute("aria-pressed",!sell); $("market-sort").disabled=!sell;
     $("sellOnly").style.display = sell ? "block" : "none";
     $("sellOnly2").style.display = sell ? "block" : "none";
     $("formTitle").textContent = sell ? "מודעת מכירה חדשה" : "מודעת חיפוש חדשה";
@@ -192,7 +181,7 @@ function setTab(t){
     $("agreeText").textContent = sell ?
         "אני מבין/ת שהמודעה, התמונה ומספר הטלפון יפורסמו באתר ויהיו גלויים לכל גולש באינטרנט, לא רק לחברי השבט." :
         "אני מבין/ת שהמודעה ומספר הטלפון יפורסמו באתר ויהיו גלויים לכל גולש באינטרנט, לא רק לחברי השבט.";
-    loadListings();
+    renderListings();
 }
 $("tabSell").addEventListener("click", function(){ setTab("sell"); });
 $("tabWant").addEventListener("click", function(){ setTab("want"); });
@@ -227,7 +216,7 @@ $("fImg").addEventListener("change", function(){
 });
 
 $("openForm").addEventListener("click", function(){
-    var b = $("formBox"); b.style.display = b.style.display === "none" ? "block" : "none";
+    var b = $("formBox"), opening = b.style.display === "none"; b.style.display = opening ? "block" : "none"; this.setAttribute("aria-expanded",opening); if(opening){ b.scrollIntoView({block:"start"}); $(currentTab==="sell" ? "pickImg":"fTitle").focus({preventScroll:true}); }
 });
 
 $("publish").addEventListener("click", function(){
@@ -241,7 +230,7 @@ $("publish").addEventListener("click", function(){
     start.then(function(dataUrl){
         lastImg = dataUrl;
         var body = {
-            type: currentTab,
+            type: want ? "want" : "sell",
             title: $("fTitle").value,
             phone: $("fPhone").value, desc: $("fDesc").value,
             hp: $("fHp").value
@@ -267,52 +256,40 @@ $("publish").addEventListener("click", function(){
     });
 });
 
-function waLink(phone){
-    var p = phone.replace(/^0/, "972");
-    return "https://wa.me/" + p;
-}
-
+function element(tag,cls,text){var el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function makeCard(l, localImg){
-    var want = l.type === "want";
-    var c = document.createElement("div"); c.className = "card";
-    c.innerHTML =
-        (want ? '<div class="badge">מחפש/ת לקנות</div>'
-              : '<img loading="lazy" src="' + (localImg || (API + '/api/img?id=' + l.id)) + '" alt="">') +
-        '<div class="t">' + esc(l.title) + '</div>' +
-        (want || !l.price ? '' : '<div class="p">' + esc(l.price) + '</div>') +
-        (l.desc ? '<div class="d">' + esc(l.desc) + '</div>' : '') +
-        '<div class="actions">' +
-        '<a href="tel:' + esc(l.phone) + '">📞 ' + esc(l.phone) + '</a>' +
-        (adminToken ? '<button class="editBtn">ערוך</button><button data-id="' + l.id + '">מחק</button>' : '') + '</div>';
-    if (!want) {
-        c.querySelector("img").addEventListener("click", function(){
-            window.open(waLink(l.phone), "_blank");
-        });
+    var want=l.type==="want",c=element("article","card"),figure=element("figure"),body=element("div","card-body"),contact=element("div","contact");
+    if(want){var block=element("div","want-art","✦");block.setAttribute("aria-hidden","true");figure.append(block);}else{
+        var img=element("img");img.loading="lazy";img.decoding="async";img.alt="תמונה: "+(l.title||"מודעה");img.src=localImg||(API+"/api/img?id="+encodeURIComponent(l.id));img.addEventListener("error",function(){figure.replaceChildren(element("div","missing-art","◇"));},{once:true});figure.append(img);
     }
-    var db = c.querySelector("button[data-id]");
-    if (db) db.addEventListener("click", function(){ del(l.id); });
-    var eb = c.querySelector(".editBtn");
-    if (eb) eb.addEventListener("click", function(){ startEdit(l, c); });
+    body.append(element("span","badge",want?"מחפשים לקנות":"למכירה"),element("h2","t",l.title||"מודעה"));
+    if(!want&&l.price)body.append(element("div","p",l.price));
+    if(l.desc)body.append(element("p","d",l.desc));
+    var phone=String(l.phone||"").replace(/[^0-9+]/g,"");
+    if(/^\+?\d{8,15}$/.test(phone)){
+      var whatsapp=element("a",null,"WhatsApp");whatsapp.href="https://wa.me/"+phone.replace(/^0/,"972").replace(/^\+/,""); whatsapp.target="_blank";whatsapp.rel="noopener";
+      var call=element("a",null,"שיחה");call.href="tel:"+phone;contact.append(whatsapp,call);
+    }
+    c.append(figure,body);if(contact.childElementCount)c.append(contact);
+    if(adminToken){var bar=element("div","admin-actions"),edit=element("button",null,"ערוך"),remove=element("button",null,"מחק");edit.onclick=function(){startEdit(l,c);};remove.onclick=function(){del(l.id);};bar.append(edit,remove);c.append(bar);}
     return c;
 }
-
-function loadListings(){
-    $("lStatus").className = "status"; $("lStatus").textContent = "טוען מודעות...";
-    fetch(API + "/api/listings", { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(d){
-        var g = $("grid"); g.innerHTML = "";
-        var items = (d.listings || []).filter(function(l){ return (l.type === "want") === (currentTab === "want"); });
-        if (!items.length) {
-            $("lStatus").textContent = "";
-            g.innerHTML = '<p class="empty" style="grid-column:1/-1">' +
-                (currentTab === "want" ? "עוד אף אחד לא מחפש כלום - פרסמו מה שאתם מחפשים!" : "עוד אין מודעות - תהיו הראשונים לפרסם!") + '</p>';
-            return;
-        }
-        $("lStatus").textContent = "";
-        items.forEach(function(l){ g.appendChild(makeCard(l)); });
-    }).catch(function(){
-        $("lStatus").className = "status err"; $("lStatus").textContent = "לא הצלחנו לטעון. נסו רענן.";
-    });
+var cache=null;
+function price(item){var p=String(item.price||"").replace(/,/g,"").match(/\d+(?:\.\d+)?/);return p?Number(p[0]):null;}
+function renderListings(){
+    if(!cache)return;var g=$("grid"),query=$("market-query").value.trim().toLowerCase(),sort=$("market-sort").value;
+    var tabbed=cache.filter(function(l){return (l.type==="want")===(currentTab==="want");});
+    var items=tabbed.filter(function(l){return [l.title,l.price,l.desc].join(" ").toLowerCase().includes(query);});
+    items.sort(function(a,b){var recent=(Number(b.ts)||Date.parse(b.ts)||0)-(Number(a.ts)||Date.parse(a.ts)||0);if(sort==="recent"||currentTab==="want")return recent;var ap=price(a),bp=price(b);if(ap===null||bp===null)return (ap===null)-(bp===null)||recent;return (sort==="low"?ap-bp:bp-ap)||recent;});
+    g.replaceChildren();$("lStatus").textContent=items.length===1?"מודעה אחת":items.length+" מודעות";
+    if(!items.length){g.append(element("p","empty",query?"לא נמצאו מודעות לחיפוש הזה.":(currentTab==="want"?"עדיין אין מודעות חיפוש.":"עדיין אין מודעות למכירה.")));return;}
+    items.forEach(function(l){g.append(makeCard(l));});
 }
+function loadListings(){
+    $("lStatus").textContent="טוען מודעות…";
+    fetch(API+"/api/listings",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("listing fetch");return r.json();}).then(function(d){cache=Array.isArray(d.listings)?d.listings:[];renderListings();}).catch(function(){$("lStatus").textContent=cache?"לא הצלחנו לרענן. מוצגות המודעות האחרונות שנטענו.":"לא הצלחנו לטעון את הלוח. נסו רענון.";});
+}
+$("market-query").addEventListener("input",renderListings);$("market-sort").addEventListener("change",renderListings);
 
 function startEdit(l, c){
     if (!adminToken) return;
