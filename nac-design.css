@@ -8,3 +8,5 @@
 @media(max-width:560px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery figure{padding:6px}.gallery-tools label{width:100%}.gallery-tools input{width:min(190px,72%)}.gallery figcaption{padding-inline:2px}}
 .brand{display:inline-flex;align-items:center;gap:8px}.heroart img{height:auto}
 @media(max-width:720px){.hero{gap:14px}.hero h1{font-size:clamp(2.5rem,12vw,5rem)}}
+:root{--warm:#fff4ea;--muted:#e4cdcc}.paint-rule{background-size:100% 85%;background-color:#2a181e;opacity:.88;height:9px}.headline{letter-spacing:-.025em}.feature p,.hero p:not(.label),.subline{line-height:1.5}.section-heading span{display:none}.navback{text-decoration:underline!important;text-underline-offset:4px}.heroart img{max-height:420px;object-fit:contain;object-position:center}.end{line-height:1.4}
+@media(max-width:720px){.hero h1{font-size:clamp(2.8rem,12.2vw,5rem)}.home-links{gap:6px;margin-top:14px}.home-links .pill{padding-inline:8px;font-size:.84rem}.feature-grid{margin-bottom:19px}.nav{padding-block:9px}.feature h2{font-size:clamp(1.18rem,4.6vw,1.7rem)}}
