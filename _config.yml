@@ -1,0 +1,3 @@
+exclude:
+  - story.html
+  - nac-stories.js
